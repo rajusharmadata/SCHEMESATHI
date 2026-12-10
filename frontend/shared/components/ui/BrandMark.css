@@ -1,0 +1,10 @@
+.brand-mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 28%;
+  font-weight: 700;
+  line-height: 1;
+}

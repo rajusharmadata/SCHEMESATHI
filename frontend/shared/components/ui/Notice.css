@@ -1,0 +1,23 @@
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.notice__text {
+  flex: 1;
+}
+
+.notice--error {
+  background: var(--danger-soft);
+  border: 1px solid rgb(240 113 111 / 0.35);
+  color: #ffc9c8;
+}
+
+.notice--error svg {
+  flex-shrink: 0;
+  color: var(--danger);
+}

@@ -1,0 +1,67 @@
+.schemes-admin {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.schemes-admin__list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schemes-admin__item {
+  margin-bottom: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.schemes-admin__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.schemes-admin__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 12px 16px 20px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  text-align: left;
+}
+
+.schemes-admin__name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.schemes-admin__meta {
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.schemes-admin__chevron {
+  flex-shrink: 0;
+  color: var(--text-3);
+  transition: transform 0.15s;
+}
+.schemes-admin__chevron--open {
+  transform: rotate(180deg);
+}
+
+.schemes-admin__empty {
+  color: var(--text-2);
+}

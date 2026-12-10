@@ -1,0 +1,49 @@
+"""A government scheme. A null state means the scheme is available in every state."""
+type Scheme {
+  id: ID!
+  name: String!
+  category: String
+  state: String
+  description: String
+  sourceUrl: String
+  "ISO-8601 time, for example 2026-12-06T10:15:30Z"
+  createdAt: String!
+}
+
+type SchemePage {
+  items: [Scheme!]!
+  totalItems: Int!
+  "First page is 0"
+  page: Int!
+  size: Int!
+  totalPages: Int!
+}
+
+input SchemeFilter {
+  category: String
+  "Shows schemes of this state plus national schemes"
+  state: String
+  "Searches the name and the description"
+  search: String
+}
+
+input SchemeInput {
+  name: String!
+  category: String
+  state: String
+  description: String
+  sourceUrl: String
+}
+
+extend type Query {
+  schemes(filter: SchemeFilter = {}, page: Int = 0, size: Int = 20): SchemePage!
+  "Returns a NOT_FOUND error when the id does not exist."
+  scheme(id: ID!): Scheme
+}
+
+extend type Mutation {
+  "Admin only."
+  createScheme(input: SchemeInput!): Scheme!
+  "Admin only. Also removes the scheme's documents and searchable chunks."
+  deleteScheme(id: ID!): Boolean!
+}

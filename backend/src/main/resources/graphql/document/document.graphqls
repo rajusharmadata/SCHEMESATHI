@@ -1,0 +1,29 @@
+enum DocumentStatus {
+  "The PDF is being read and indexed"
+  PROCESSING
+  "Ready: the assistant can answer from it"
+  READY
+  "Something went wrong. See errorMessage"
+  FAILED
+}
+
+"""One uploaded PDF. PDFs are uploaded with the REST endpoint described in docs/api-reference.md."""
+type SchemeDocument {
+  id: ID!
+  fileName: String!
+  status: DocumentStatus!
+  pageCount: Int!
+  chunkCount: Int!
+  errorMessage: String
+  createdAt: String!
+}
+
+extend type Query {
+  "Admin only."
+  documents(schemeId: ID!): [SchemeDocument!]!
+}
+
+extend type Mutation {
+  "Admin only. Removes the file record and its searchable chunks."
+  deleteDocument(id: ID!): Boolean!
+}

@@ -1,0 +1,67 @@
+.composer {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  transition: border-color 0.15s;
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.composer__box {
+  flex: 1;
+  min-height: 28px;
+  max-height: 200px;
+  margin: 8px 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  resize: none;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.composer__box::placeholder {
+  color: var(--text-3);
+}
+
+.composer__count {
+  position: absolute;
+  top: -22px;
+  right: 12px;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.composer__send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  color: var(--accent-ink);
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.composer__send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.composer__send:disabled {
+  background: var(--bg-raised);
+  color: var(--text-3);
+  cursor: not-allowed;
+}

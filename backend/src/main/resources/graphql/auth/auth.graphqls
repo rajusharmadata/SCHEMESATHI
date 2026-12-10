@@ -1,0 +1,17 @@
+# Root "Query" type is defined here. Every other module adds its fields with "extend type Query".
+"""The logged-in user, read from the login token."""
+type Profile {
+  id: ID!
+  email: String
+  role: Role!
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+type Query {
+  "Who am I? Handy for checking that your token works."
+  me: Profile!
+}

@@ -1,0 +1,69 @@
+"""Where an answer came from, so users can check it themselves."""
+type SourceReference {
+  schemeId: ID!
+  schemeName: String!
+  fileName: String!
+  page: Int!
+  "The first part of the matching text"
+  excerpt: String!
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+}
+
+type ChatSession {
+  id: ID!
+  title: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ChatMessage {
+  id: ID!
+  role: ChatRole!
+  content: String!
+  "Empty for user messages"
+  sources: [SourceReference!]!
+  createdAt: String!
+}
+
+"""The assistant's reply to one question."""
+type Answer {
+  "Use this id in the next question to continue the same conversation"
+  sessionId: ID!
+  "false means the documents did not contain the answer"
+  answered: Boolean!
+  text: String!
+  sources: [SourceReference!]!
+}
+
+input AskQuestionInput {
+  "Leave empty to start a new conversation"
+  sessionId: ID
+  question: String!
+}
+
+input EligibilityInput {
+  age: Int!
+  "Family income per year, in rupees"
+  annualIncome: Int!
+  state: String!
+  "For example: farmer, student, weaver"
+  occupation: String!
+}
+
+extend type Query {
+  "The current user's conversations, most recent first."
+  chatSessions: [ChatSession!]!
+  chatMessages(sessionId: ID!): [ChatMessage!]!
+}
+
+# Root "Mutation" type is defined here. Every other module adds its fields with "extend type Mutation".
+type Mutation {
+  askQuestion(input: AskQuestionInput!): Answer!
+  "Turns the form values into a question and answers it from the documents."
+  checkEligibility(input: EligibilityInput!): Answer!
+  deleteChatSession(id: ID!): Boolean!
+}

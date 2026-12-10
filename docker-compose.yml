@@ -1,0 +1,22 @@
+# Local PostgreSQL with the pgvector extension already installed.
+# Start:  docker compose up -d        Stop:  docker compose down        Wipe data:  docker compose down -v
+# The credentials below are for local development only.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: schemesathi
+      POSTGRES_USER: schemesathi
+      POSTGRES_PASSWORD: schemesathi
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schemesathi -d schemesathi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

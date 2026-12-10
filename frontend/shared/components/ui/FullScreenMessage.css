@@ -1,0 +1,30 @@
+.fullscreen-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.fullscreen-message__title {
+  font-size: var(--text-lg);
+}
+
+.fullscreen-message__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 52ch;
+  color: var(--text-2);
+}
+
+.fullscreen-message__body code {
+  padding: 1px 6px;
+  background: var(--bg-surface);
+  border-radius: 6px;
+  color: var(--text);
+}

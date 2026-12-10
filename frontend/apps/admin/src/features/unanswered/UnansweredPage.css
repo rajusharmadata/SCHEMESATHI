@@ -1,0 +1,19 @@
+.unanswered {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unanswered__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.unanswered__date {
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}

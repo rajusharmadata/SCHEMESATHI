@@ -1,0 +1,58 @@
+.session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-list__note {
+  padding: 8px 12px;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.session-list__item {
+  position: relative;
+}
+
+.session-list__link {
+  display: block;
+  padding: 8px 40px 8px 12px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-list__link:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.session-list__link.active {
+  background: var(--bg-surface);
+  color: var(--text);
+}
+
+.session-list__delete {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.session-list__item:hover .session-list__delete,
+.session-list__delete:focus-visible {
+  opacity: 1;
+}
+
+/* Touch screens have no hover, so the delete button is always visible there. */
+@media (hover: none) {
+  .session-list__delete {
+    opacity: 1;
+  }
+}

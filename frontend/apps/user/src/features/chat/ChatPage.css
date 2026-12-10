@@ -1,0 +1,49 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat__content {
+  width: 100%;
+  max-width: var(--content-width);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 24px 24px 12px;
+}
+
+.chat__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20vh;
+}
+
+.chat__footer {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 8px 24px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.chat__note {
+  margin-top: 10px;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .chat__content,
+  .chat__footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

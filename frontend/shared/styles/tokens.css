@@ -1,0 +1,53 @@
+/*
+  Design tokens: the only place colours, type sizes and spacing are defined.
+  Palette: a neutral charcoal ladder (no blue or brown tint) so text stays easy to read for long
+  sessions, plus two accents taken from the subject: saffron for actions and "verified" green for
+  anything that is backed by an official document.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --bg-sidebar: #0e0e0e;
+  --bg-canvas: #181818;
+  --bg-surface: #212121;
+  --bg-raised: #2b2b2b;
+  --bg-hover: rgb(255 255 255 / 0.06);
+
+  /* Lines */
+  --border: #2f2f2f;
+  --border-strong: #454545;
+
+  /* Text */
+  --text: #ececec;
+  --text-2: #b0b0b0;
+  --text-3: #8a8a8a;
+
+  /* Accents */
+  --accent: #f2a33a; /* saffron: main actions */
+  --accent-hover: #f7b95e;
+  --accent-ink: #1b1204; /* text on top of the accent */
+  --accent-soft: rgb(242 163 58 / 0.13);
+  --verified: #5cc08f; /* green: answer backed by a document */
+  --verified-soft: rgb(92 192 143 / 0.13);
+  --danger: #f0716f;
+  --danger-soft: rgb(240 113 111 / 0.13);
+
+  /* Type */
+  --font: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+
+  /* Shape and layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --sidebar-width: 272px;
+  --content-width: 760px;
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
+}

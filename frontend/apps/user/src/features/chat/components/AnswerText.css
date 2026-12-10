@@ -1,0 +1,46 @@
+.answer-text {
+  font-size: var(--text-base);
+  line-height: 1.75; /* roomy enough for Devanagari matras */
+  overflow-wrap: anywhere;
+}
+
+.answer-text > :first-child {
+  margin-top: 0;
+}
+.answer-text > :last-child {
+  margin-bottom: 0;
+}
+
+.answer-text p,
+.answer-text ul,
+.answer-text ol {
+  margin: 0 0 14px;
+}
+
+.answer-text ul,
+.answer-text ol {
+  padding-left: 1.4em;
+}
+
+.answer-text li {
+  margin-bottom: 6px;
+}
+.answer-text li::marker {
+  color: var(--text-3);
+}
+
+.answer-text strong {
+  font-weight: 600;
+}
+
+.answer-text a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.answer-text code {
+  padding: 1px 6px;
+  background: var(--bg-raised);
+  border-radius: 6px;
+  font-size: 0.9em;
+}

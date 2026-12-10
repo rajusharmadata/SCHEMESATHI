@@ -1,0 +1,26 @@
+.create-scheme {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 620px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.create-scheme__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.create-scheme .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 520px) {
+  .create-scheme__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,11 @@
+extend type Query {
+  "Schemes the current user bookmarked, newest first."
+  savedSchemes: [Scheme!]!
+}
+
+extend type Mutation {
+  "Safe to call twice. Saving an already saved scheme does nothing."
+  saveScheme(schemeId: ID!): Scheme!
+  "Returns true when something was removed."
+  unsaveScheme(schemeId: ID!): Boolean!
+}

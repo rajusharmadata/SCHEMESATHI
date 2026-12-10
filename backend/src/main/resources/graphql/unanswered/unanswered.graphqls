@@ -1,0 +1,11 @@
+"""A question the assistant could not answer from the documents."""
+type UnansweredQuestion {
+  id: ID!
+  question: String!
+  createdAt: String!
+}
+
+extend type Query {
+  "Admin only. Newest first. Shows which documents are missing."
+  unansweredQuestions(page: Int = 0, size: Int = 20): [UnansweredQuestion!]!
+}

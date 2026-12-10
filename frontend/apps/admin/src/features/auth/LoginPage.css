@@ -1,0 +1,35 @@
+.admin-login {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.admin-login__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.admin-login__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.admin-login__title {
+  font-size: var(--text-lg);
+}
+
+.admin-login__subtitle,
+.admin-login__note {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}

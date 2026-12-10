@@ -1,0 +1,30 @@
+{
+  "name": "schemesathi-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:user": "vite --config apps/user/vite.config.ts",
+    "dev:admin": "vite --config apps/admin/vite.config.ts",
+    "build:user": "vite build --config apps/user/vite.config.ts",
+    "build:admin": "vite build --config apps/admin/vite.config.ts",
+    "build": "tsc --noEmit && npm run build:user && npm run build:admin"
+  },
+  "dependencies": {
+    "@apollo/client": "^3.14.1",
+    "@fontsource/mukta": "^5.3.1",
+    "graphql": "^16.15.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

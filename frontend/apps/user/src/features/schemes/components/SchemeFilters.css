@@ -1,0 +1,28 @@
+.scheme-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.scheme-filters__search {
+  position: relative;
+}
+
+.scheme-filters__search svg {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.scheme-filters__search .input {
+  padding-left: 42px;
+}
+
+@media (max-width: 760px) {
+  .scheme-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
