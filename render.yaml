@@ -1,0 +1,34 @@
+# Render Blueprint for the Spring Boot backend only.
+# The frontends (frontend/apps/user, frontend/apps/admin) deploy separately
+# (e.g. Vercel: root frontend/, build `npm run build:user` / `npm run build:admin`,
+# output dist/user / dist/admin).
+# Needs: Postgres with the pgvector extension, an OpenAI API key, and the
+# secret env vars below filled in the Render dashboard.
+services:
+  - type: web
+    name: schemesathi-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GRAPHIQL_ENABLED
+        value: "false"

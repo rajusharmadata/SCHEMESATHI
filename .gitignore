@@ -18,3 +18,7 @@ dist/
 
 .application.properties
 
+
+.env.*
+!.env.example
+!frontend/.env.example
