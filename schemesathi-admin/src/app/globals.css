@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Design tokens: the only place colours are defined.
+  Dark theme = the charcoal ladder from the original site. Light theme = the same ladder, inverted.
+  Saffron marks actions, green marks anything that is ready / backed by an official document.
+*/
+:root {
+  --radius: 0.75rem;
+
+  --background: #f7f7f6;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #f2a33a;
+  --primary-foreground: #1b1204;
+  --secondary: #efefed;
+  --secondary-foreground: #1a1a1a;
+  --muted: #efefed;
+  --muted-foreground: #5f5f5c;
+  --accent: #ebebe8;
+  --accent-foreground: #1a1a1a;
+  --destructive: #c93a38;
+  --border: #e2e2de;
+  --input: #cfcfca;
+  --ring: #c9780f;
+  --success: #17794a;
+  --success-soft: rgb(23 121 74 / 0.12);
+  --warning-soft: rgb(201 120 15 / 0.14);
+  --warning: #9a5a05;
+  --sidebar: #efefec;
+  --sidebar-border: #e0e0db;
+}
+
+.dark {
+  --background: #181818;
+  --foreground: #ececec;
+  --card: #212121;
+  --card-foreground: #ececec;
+  --popover: #212121;
+  --popover-foreground: #ececec;
+  --primary: #f2a33a;
+  --primary-foreground: #1b1204;
+  --secondary: #2b2b2b;
+  --secondary-foreground: #ececec;
+  --muted: #2b2b2b;
+  --muted-foreground: #a3a3a3;
+  --accent: #2f2f2f;
+  --accent-foreground: #ececec;
+  --destructive: #f0716f;
+  --border: #2f2f2f;
+  --input: #454545;
+  --ring: #f2a33a;
+  --success: #5cc08f;
+  --success-soft: rgb(92 192 143 / 0.14);
+  --warning-soft: rgb(242 163 58 / 0.14);
+  --warning: #f2a33a;
+  --sidebar: #0e0e0e;
+  --sidebar-border: #232323;
+}
+
+@theme inline {
+  /* Mukta draws Latin and Devanagari in the same voice, so Hindi scheme names look as good as English ones. */
+  --font-sans: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 17px; /* Mukta runs small; 17px keeps Devanagari readable. Everything in rem scales with it. */
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
